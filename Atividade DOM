@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade DOM</title>
+</head>
+<body>
+
+  <h1>Atividade DOM</h1>
+
+  <h2>Contador</h2>
+  <button onclick="somar()">+</button>
+  <button onclick="subtrair()">-</button>
+  <p id="num">0</p>
+
+  <h2>Texto</h2>
+  <input type="text" id="texto">
+  <p>Caracteres: <span id="cont">0</span></p>
+
+  <div id="area"></div>
+
+  <h2>Lista</h2>
+  <button onclick="criarLista()">Criar Lista</button>
+  <div id="lista"></div>
+
+  <h2>Reset</h2>
+  <button onclick="resetar()">Resetar</button>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
+
+-----------------------------------------------------------------------------------------------------------
+JS:
+
+let n = 0;
+
+function somar() {
+  n++;
+  document.getElementById("num").innerText = n;
+}
+
+function subtrair() {
+  if (n > 0) {
+    n--;
+    document.getElementById("num").innerText = n;
+  } else {
+    alert("Já está zero!");
+  }
+}
+
+document.getElementById("texto").oninput = function () {
+  let t = this.value.replace(" ", "");
+  document.getElementById("cont").innerText = t.length;
+};
+
+document.getElementById("texto").onkeydown = function (e) {
+  if (e.key === "Enter") {
+    let p = document.createElement("p");
+    p.innerText = this.value;
+    document.getElementById("area").appendChild(p);
+    this.value = "";
+  }
+};
+
+function criarLista() {
+  let ul = document.createElement("ul");
+
+  let li1 = document.createElement("li");
+  li1.innerText = "Item 1";
+
+  let li2 = document.createElement("li");
+  li2.innerText = "Item 2";
+
+  document.getElementById("lista").appendChild(ul);
+}
+
+function resetar() {
+  n = 0;
+  document.getElementById("num").innerText = 0;
+  document.getElementById("texto").value = "";
+  document.getElementById("cont").innerText = 0;
+  document.getElementById("area").innerHTML = "";
+  document.getElementById("lista").innerHTML = "";
+}
